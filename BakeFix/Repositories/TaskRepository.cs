@@ -124,7 +124,7 @@ namespace BakeFix.Repositories
                     fallbackConditions.Add("t.Status != 'Completed'");
                     break;
                 case "pending":
-                    fallbackConditions.Add("t.Status IN ('Pending','InProgress')");
+                    fallbackConditions.Add("t.Status IN ('Pending','InProgress','Paused')");
                     break;
                 case "overdue":
                     fallbackConditions.Add("t.CurrentTargetDate < @today");
@@ -226,7 +226,7 @@ namespace BakeFix.Repositories
                     fallbackConditions.Add("t.Status != 'Completed'");
                     break;
                 case "pending":
-                    fallbackConditions.Add("t.Status IN ('Pending','InProgress')");
+                    fallbackConditions.Add("t.Status IN ('Pending','InProgress','Paused')");
                     break;
                 case "overdue":
                     fallbackConditions.Add("t.CurrentTargetDate < @today");
@@ -506,7 +506,7 @@ namespace BakeFix.Repositories
                   FROM Tasks
                   WHERE OrganizationId = @orgId
                     AND CurrentTargetDate < @orgLocalToday
-                    AND Status IN ('Pending','InProgress')
+                    AND Status IN ('Pending','InProgress','Paused')
                     AND DeletedAt IS NULL",
                 new { orgId, orgLocalToday });
         }

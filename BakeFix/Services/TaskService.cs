@@ -118,7 +118,7 @@ namespace BakeFix.Services
 
         public async Task<bool> ChangeStatusAsync(Guid id, string status)
         {
-            var valid = new[] { "Pending", "InProgress", "Completed" };
+            var valid = new[] { "Pending", "InProgress", "Paused", "Completed" };
             if (!valid.Contains(status))
                 throw new ArgumentException("Invalid status value.");
 
